@@ -48,7 +48,7 @@ test('product can be removed from the cart', async ({page}) => {
 
 })
 
-test.only('Add a product to cart and head to checkout and user can proceed with right info' , async({page}) =>{
+test('Add a product to cart and head to checkout and user can proceed with right info' , async({page}) =>{
     await inventory.addProductCard(constants.text.sauceLabsBackPackText);
     await inventory.addProductCard(constants.text.sauceLabsBikeLightText);
     await cart.goToCart();

@@ -5,9 +5,9 @@ class LoginPage{
         this.baseURL = process.env.BASE_URL;
 
         //Locators
-        this.usernameInput = this.page.getByPlaceholder('USERNAME');
-        this.passwordInput = this.page.getByPlaceholder('PASSWORD');
-        this.loginButton = this.page.getByRole('button', {name : 'Login'});
+        this.usernameInput = this.page.getByPlaceholder('USERNAME').describe('Username Textfield');
+        this.passwordInput = this.page.getByPlaceholder('PASSWORD').describe('Password Textfield');
+        this.loginButton = this.page.getByRole('button', {name : 'Login'}).describe('Login Button');
         
     }
 

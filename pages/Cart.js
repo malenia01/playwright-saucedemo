@@ -52,18 +52,18 @@ class Cart{
     }
 
     async getSubtotal(){
-        const text = await this.subtotal.allTextContents();
-        return parseFloat(text[0].replace('Item total: $',''));
+        const text = await this.subtotal.innerText();
+        return parseFloat(text.replace('Item total: $',''));
     }
 
     async getTax(){
-        const text = await this.tax.allTextContents();
-        return parseFloat(text[0].replace('Tax: $',''));
+        const text = await this.tax.innerText();
+        return parseFloat(text.replace('Tax: $',''));
     }
 
     async getTotal(){
-        const text = await this.totalPrice.allTextContents();
-        return parseFloat(text[0].replace('Total: $',''));
+        const text = await this.totalPrice.innerText();
+        return parseFloat(text.replace('Total: $',''));
     }
 
     async clickFinishButton(){
