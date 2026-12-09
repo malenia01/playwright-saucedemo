@@ -4,6 +4,16 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Piliin kung anong tests ang iru-run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - smoke
 jobs:
   test:
     timeout-minutes: 60
@@ -19,6 +29,11 @@ jobs:
       run: npx playwright install --with-deps
     - name: Run Playwright tests
       run: npx playwright test
+      env:
+        BASE_URL: ${{ secrets.BASE_URL }}
+    - name: Run Smoke Playwright tests
+      if: ${{ github.event.inputs.test_suite == 'smoke' }}
+      run: npx playwright test --grep @smoke
       env:
         BASE_URL: ${{ secrets.BASE_URL }}
     - uses: actions/upload-artifact@v4
